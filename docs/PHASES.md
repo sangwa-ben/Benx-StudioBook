@@ -1,60 +1,72 @@
 # StudioBook Project Phases
 
-This guide tracks the seven capstone phases against the deliverables currently identified in the workspace. Status labels describe available project files and evidence; a folder or guide alone does not count as completed work.
+This guide maps the files from the **Initial clean StudioBook project** baseline into the seven capstone phases and tracks the deliverables still outstanding. It is an organization guide, not a claim that every script has been executed or every phase has been accepted.
+
+**Baseline commit:** [Initial clean StudioBook project](https://github.com/sangwa-ben/Benx-StudioBook/commit/dbf761b6e865dcd5924f4768b00d93c3e0308d36)
 
 ## Progress overview
 
 | Phase | Focus | Status |
 | --- | --- | --- |
-| I | Business process and project proposal | Not assessed |
+| I | Business process and project proposal | Partial |
 | II | Data sourcing and database design | Partial |
 | III | Oracle PDB creation and environment setup | Missing |
 | IV | Tables, data loading, and validation | Partial |
-| V | PL/SQL programming and SQL analysis | Missing |
-| VI | Triggers, security, auditing, and tracing | Missing |
+| V | PL/SQL programming and SQL analysis | Partial |
+| VI | Triggers, security, auditing, and tracing | Partial |
 | VII | Final documentation, presentation, and application | Partial |
+
+Statuses are based on the files present in the baseline commit and the outstanding items identified in the project review. Presence of source code does not prove successful execution or submission evidence.
 
 ## Phase I — Business Process and Project Proposal
 
-**Status: Not assessed in the latest deliverables review.**
+**Status: Partial**
 
 **Purpose:** Define the studio-booking workflow, business rules, scope, and proposed solution.
 
-**Project files**
-- `docs/business_process/` — BPMN diagram and booking lifecycle.
-- `docs/proposal/` — proposal scope and portal workflow diagram.
+**Baseline files**
+- `docs/business_process/booking_lifecycle.md`
+- `docs/business_process/bpmn.drawio` and `bpmn.png`
+- `docs/proposal/portal_scope.md`
+- `docs/proposal/portal_booking.drawio` and `portal_booking.png`
 
-**Evidence:** Review the proposal and process requirements against the official Phase I brief before assigning a completion status.
+**Still to verify/add**
+- [ ] Check the business process and scope against every requirement in the official Phase I brief.
+- [ ] Add any required proposal sections, approval evidence, or written justification not covered by the existing documents.
 
 ## Phase II — Data Sourcing and Database Design
 
-<badge color="warning">Partial</badge>
+**Status: Partial**
 
 **Purpose:** Document the source dataset, data requirements, normalization, and logical database design.
 
-**Already present**
-- ERD.
-- Data dictionary.
-- Normalization notes covering five tables.
+**Baseline files**
+- `data/dataset_card.md` — template exists, but its source details and quality results are still marked pending.
+- `data/raw/.gitkeep` — placeholder only; no actual raw dataset is included.
+- `docs/design/erd.md` and `erd.png`
+- `docs/design/data_dictionary.md`
+- `docs/design/normalization.md`
 
 **Still required**
-- [ ] Add the source dataset under `data/raw/`.
-- [ ] Create a dataset card describing source, purpose, fields, format, and provenance.
-- [ ] Record data-quality counts (such as total rows, missing values, duplicates, and invalid values).
+- [ ] Add the actual source dataset under `data/raw/` (preserve an untouched original).
+- [ ] Complete the dataset card with source link, licence, format, size, collection date, record count, and record definition.
+- [ ] Record reproducible quality counts: total rows, missing values by field, duplicates, inconsistent labels, and invalid formats/types.
 - [ ] Show real source-row examples through UNF, 1NF, 2NF, and 3NF.
-- [ ] Provide a raw-source-field to normalized-table/column mapping.
+- [ ] Map each raw source field to its destination table and column.
 
-**Suggested locations**
-- `data/raw/` — original dataset; preserve an untouched source copy.
-- `data/dataset-card.md` — dataset description and provenance.
-- `data/quality-report.md` — reproducible quality counts and findings.
-- `docs/design/` — ERD, data dictionary, normalization examples, and field mapping.
+**Suggested additions**
+- `data/quality-report.md`
+- `docs/design/raw_field_mapping.md`
+- Extend the existing normalization notes with real before-and-after rows.
 
 ## Phase III — Oracle PDB Creation and Environment Setup
 
-<badge color="danger">Missing</badge>
+**Status: Missing**
 
-**Purpose:** Demonstrate creation and configuration of the required Oracle Pluggable Database (PDB), not merely use of the pre-existing `FREEPDB1`.
+**Purpose:** Demonstrate creation and configuration of the required project Oracle Pluggable Database (PDB), not merely connect to an existing PDB.
+
+**Baseline file**
+- `database/setup/README.md` — documents use of the existing `FREEPDB1` and creation of the `STUDIOBOOK` application user. It explicitly says it does not create the project-specific PDB.
 
 **Still required**
 - [ ] Numbered PDB creation script and documented PDB name.
@@ -64,7 +76,7 @@ This guide tracks the seven capstone phases against the deliverables currently i
 - [ ] Verification scripts for PDB state, users, tablespace, and archive mode.
 - [ ] Genuine screenshots showing setup and verification.
 
-**Suggested locations**
+**Suggested files**
 - `database/setup/01_create_pdb.sql`
 - `database/setup/02_create_admin_user.sql`
 - `database/setup/03_create_tablespace.sql`
@@ -72,98 +84,118 @@ This guide tracks the seven capstone phases against the deliverables currently i
 - `database/setup/05_verify_environment.sql`
 - `screenshots/phase-iii/`
 
-**Note:** Archive-mode changes may require CDB-level DBA privileges and a database restart. Do not run these scripts against a shared or production database without authorization.
+**Safety note:** Archive-mode changes may require CDB-level DBA privileges and a database restart. Do not run setup scripts against a shared or production database without authorization.
 
 ## Phase IV — Tables, Data Loading, and Validation
 
-<badge color="warning">Partial</badge>
+**Status: Partial**
 
 **Purpose:** Create the relational schema, load source data safely, and demonstrate integrity and validation rules.
 
-**Already present**
-- Table DDL, constraints, indexes, and views.
-- Sample data.
-- One integrity-check script.
+**Baseline files**
+- `database/ddl/01_create_tables.sql`
+- `database/ddl/02_constraints.sql`
+- `database/ddl/03_indexes.sql`
+- `database/ddl/04_views.sql`
+- `database/ddl/05_upgrade_existing_bookings.sql`
+- `database/ddl/06_audit_log.sql`
+- `database/ddl/08_add_deposit_approval.sql`
+- `database/dml/01_sample_data.sql`
+- `database/tests/01_data_integrity.sql`
 
 **Still required**
-- [ ] Staging-table creation and import scripts.
-- [ ] Data-cleaning/transformation scripts.
+- [ ] Staging-table creation and source import scripts.
+- [ ] Data-cleaning and transformation scripts.
 - [ ] Parent-first loading scripts that respect foreign-key dependencies.
-- [ ] Demonstrations of constraints and delete rules (including relevant allowed and rejected operations).
-- [ ] Expected-versus-actual row-count validation.
+- [ ] Demonstrations of constraints and delete rules, including allowed and rejected operations.
+- [ ] Expected-versus-actual row-count validation for each load.
 - [ ] Genuine PDB and script-execution screenshots.
 
-**Suggested locations**
-- `database/staging/` — staging table DDL and raw imports.
-- `database/cleaning/` — cleaning and transformation scripts.
-- `database/dml/` — ordered production-table loads.
-- `database/tests/` — constraint, delete-rule, and row-count checks.
+**Suggested additions**
+- `database/staging/`
+- `database/cleaning/`
+- Ordered load scripts under `database/dml/`
+- Expanded tests under `database/tests/`
 - `screenshots/phase-iv/`
 
 ## Phase V — PL/SQL Programming and SQL Analysis
 
-<badge color="danger">Missing</badge>
+**Status: Partial**
 
 **Purpose:** Implement and test database business logic and analytical SQL.
 
-**Still required**
-- [ ] Create the `plsql/` directory and organize procedures and functions.
-- [ ] Implement the required package specification and package body.
-- [ ] Demonstrate explicit cursor and bulk-processing techniques.
-- [ ] Add required analytical queries using window functions.
-- [ ] Answer the PL/SQL/design questions in the course brief.
-- [ ] Add repeatable tests and execution evidence.
+**Baseline files**
+- `plsql/00_run_all.sql` — installation/run script for the PL/SQL objects.
+- `plsql/packages/01_pkg_studiobook.pks`
+- `plsql/packages/02_pkg_studiobook.pkb`
+- `plsql/analytics/01_pkg_reports.pks`
+- `plsql/analytics/02_pkg_reports.pkb`
+- `queries/01_booking_reports.sql`
+- `queries/02_revenue_analytics.sql`
+- `database/tests/02_plsql_validation.sql`
 
-**Suggested locations**
-- `plsql/procedures/`
-- `plsql/functions/`
-- `plsql/packages/`
-- `plsql/cursors/`
-- `plsql/analytics/`
-- `plsql/tests/`
-- `plsql/00_run_all.sql`
+**Still required**
+- [ ] Verify that all required procedures and functions from the course brief are implemented and compile successfully.
+- [ ] Add explicit cursor and bulk-processing examples if required by the brief; a `SYS_REFCURSOR` interface alone does not demonstrate every cursor/bulk requirement.
+- [ ] Confirm the window-function queries cover the required analyses.
+- [ ] Add written answers to the PL/SQL/design questions.
+- [ ] Add feature-level tests for procedures, functions, package behavior, error cases, and transaction outcomes.
+- [ ] Capture genuine execution output and screenshots.
+
+**Suggested additions**
+- `plsql/procedures/`, `plsql/functions/`, `plsql/cursors/`, and `plsql/tests/`
+- `docs/design/plsql_design_answers.md`
+- Keep the existing package and query files in their current locations unless a move is necessary.
 
 ## Phase VI — Triggers, Security, Auditing, and Tracing
 
-<badge color="danger">Missing</badge>
+**Status: Partial**
 
 **Purpose:** Enforce database rules and demonstrate secure, auditable database operations.
 
-**Still required**
-- [ ] Trigger implementations for the required business rules.
-- [ ] Audit table and audit-logging implementation.
-- [ ] Role/user access-control scripts and privilege verification.
-- [ ] Safe SQL-injection demonstration and parameterized-query mitigation.
-- [ ] Tests showing trigger behavior, audit records, and access restrictions.
-- [ ] Tracing instructions and genuine execution screenshots.
+**Baseline files**
+- `database/ddl/06_audit_log.sql` — audit-log table structure.
+- `plsql/audit/01_pkg_audit.pks`
+- `plsql/audit/02_pkg_audit.pkb`
+- `plsql/audit/03_trg_booking_audit.sql`
+- `plsql/audit/04_trg_payment_audit.sql`
+- `plsql/audit/05_trg_audit_log_guard.sql`
+- `queries/03_audit_log.sql`
+- `trace/README.md` — placeholder instructions only.
 
-**Suggested locations**
-- `plsql/triggers/`
-- `plsql/audit/`
+**Still required**
+- [ ] Verify trigger behavior with repeatable insert, update, and delete tests.
+- [ ] Add role/user access-control scripts and privilege verification.
+- [ ] Add a safe SQL-injection demonstration and show the parameterized-query mitigation.
+- [ ] Add tests proving access restrictions and audit records.
+- [ ] Complete tracing scripts/output and capture genuine evidence.
+- [ ] Check all Phase VI requirements against the official instructor brief (a separate Phase VI brief was not among the materials reviewed).
+
+**Suggested additions**
 - `database/security/`
 - `database/tests/phase-vi/`
-- `trace/`
 - `screenshots/phase-vi/`
-
-**Brief note:** No separate Phase VI brief was included in the materials reviewed. Confirm exact trigger, security, audit, and tracing requirements against the instructor's official brief before implementation.
+- Add trace scripts and actual run output under `trace/`.
 
 ## Phase VII — Final Documentation, Presentation, and Application
 
-<badge color="warning">Partial</badge>
+**Status: Partial**
 
 **Purpose:** Deliver a reproducible project, explain its implementation, and demonstrate the working application.
 
-**Already present**
-- README.
-- Business-process diagrams.
-- ERD.
-- Python web application.
+**Baseline files**
+- `README.md`
+- `app/src/client.ts`, `db.ts`, `domain.ts`, `domain.test.ts`, and `server.ts`
+- `app/static/index.html` and `styles.css`
+- `app/package.json`, `app/package-lock.json`, and `app/tsconfig.json`
+- `local-demo/` — separate lightweight local demonstration.
+- Phase I/II diagrams and design documents listed above.
 
 **Still required**
-- [ ] Document the actual PDB name, Oracle environment, and dataset provenance/details.
-- [ ] Provide a complete, numbered end-to-end run order.
-- [ ] Summarize the PL/SQL implementation and security/auditing features once implemented.
-- [ ] Document the data pipeline from raw source through staging, cleaning, and final tables.
+- [ ] Document the actual project PDB name, Oracle environment, and dataset provenance/details.
+- [ ] Provide a complete numbered end-to-end run order covering PDB setup, data pipeline, DDL, loading, PL/SQL, security, and application startup.
+- [ ] Summarize the implemented PL/SQL and security/auditing features.
+- [ ] Document the pipeline from raw source through staging, cleaning, and final tables.
 - [ ] Explain challenges and solutions.
 - [ ] Add future-work recommendations.
 - [ ] Add APA-formatted references.
@@ -171,22 +203,21 @@ This guide tracks the seven capstone phases against the deliverables currently i
 - [ ] Add genuine application, database, and execution screenshots.
 - [ ] Document the project's innovation and what distinguishes the solution.
 
-**Suggested locations**
-- `README.md` — concise overview, prerequisites, and run order.
-- `docs/final-report.md` — full technical report and references.
-- `docs/pipeline.md` — data pipeline.
-- `docs/innovation.md` — innovation statement.
-- `presentation/` — final presentation.
-- `screenshots/phase-vii/` — genuine final evidence.
+**Suggested additions**
+- `docs/final-report.md`
+- `docs/pipeline.md`
+- `docs/innovation.md`
+- `presentation/`
+- `screenshots/phase-vii/`
 
-## Recommended repository layout
+## Recommended repository organization
 
-Keep existing source files in place. Add only the missing directories and deliverables as they are produced.
+The baseline already contains most of the core folders. Keep existing files where they are; add the missing subfolders and deliverables as the phases progress.
 
 ```text
 data/
   raw/
-  dataset-card.md
+  dataset_card.md
   quality-report.md
 database/
   setup/
@@ -196,22 +227,22 @@ database/
   dml/
   tests/
   security/
-plsql/
-  procedures/
-  functions/
-  packages/
-  cursors/
-  analytics/
-  triggers/
-  audit/
-  tests/
 docs/
-  design/
   business_process/
+  design/
   proposal/
   final-report.md
   pipeline.md
   innovation.md
+plsql/
+  packages/
+  analytics/
+  audit/
+  procedures/
+  functions/
+  cursors/
+  tests/
+queries/
 presentation/
 screenshots/
   phase-iii/
@@ -219,6 +250,8 @@ screenshots/
   phase-vi/
   phase-vii/
 trace/
+app/
+local-demo/
 ```
 
 ## Submission and evidence checklist
@@ -228,6 +261,6 @@ trace/
 - [ ] Record expected and actual results for validation scripts.
 - [ ] Add screenshots only when they show genuine execution or application evidence.
 - [ ] Do not commit passwords, private environment files, customer information, or real payment evidence.
-- [ ] Recheck each status against the official course brief before submission.
+- [ ] Recheck every status against the official course brief before submission.
 
-**Status rule:** A phase remains Partial or Missing until its required deliverables and genuine evidence are present. This guide is a progress tracker, not a claim that unimplemented work has been completed.
+**Status rule:** A phase remains Partial or Missing until its required deliverables and genuine evidence are present. Existing source files are mapped to their relevant phases above, but files alone do not prove successful execution or completion.
