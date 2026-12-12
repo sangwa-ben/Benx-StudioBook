@@ -1,8 +1,22 @@
 # StudioBook Project Phases
 
-This document groups the StudioBook capstone work into seven clear phases. The source folders remain organized by file type and technical responsibility; this phase guide shows where each phase's work lives without moving or duplicating application and database files.
+This guide tracks the seven capstone phases against the deliverables currently identified in the workspace. Status labels describe available project files and evidence; a folder or guide alone does not count as completed work.
+
+## Progress overview
+
+| Phase | Focus | Status |
+| --- | --- | --- |
+| I | Business process and project proposal | Not assessed |
+| II | Data sourcing and database design | Partial |
+| III | Oracle PDB creation and environment setup | Missing |
+| IV | Tables, data loading, and validation | Partial |
+| V | PL/SQL programming and SQL analysis | Missing |
+| VI | Triggers, security, auditing, and tracing | Missing |
+| VII | Final documentation, presentation, and application | Partial |
 
 ## Phase I — Business Process and Project Proposal
+
+**Status: Not assessed in the latest deliverables review.**
 
 **Purpose:** Define the studio-booking workflow, business rules, scope, and proposed solution.
 
@@ -10,83 +24,210 @@ This document groups the StudioBook capstone work into seven clear phases. The s
 - `docs/business_process/` — BPMN diagram and booking lifecycle.
 - `docs/proposal/` — proposal scope and portal workflow diagram.
 
-**Evidence to keep here:** approved process diagrams, requirements, scope decisions, and workflow explanations.
+**Evidence:** Review the proposal and process requirements against the official Phase I brief before assigning a completion status.
 
 ## Phase II — Data Sourcing and Database Design
 
-**Purpose:** Document the source data, data requirements, normalization, and logical database design.
+<badge color="warning">Partial</badge>
 
-**Project files**
-- `data/` — dataset information and raw-data location.
-- `docs/design/` — ERD, data dictionary, and normalization notes.
+**Purpose:** Document the source dataset, data requirements, normalization, and logical database design.
 
-**Evidence to keep here:** source-data description, cleaning notes, normalization steps, ERD, and data dictionary.
+**Already present**
+- ERD.
+- Data dictionary.
+- Normalization notes covering five tables.
 
-## Phase III — Oracle Database Environment Setup
+**Still required**
+- [ ] Add the source dataset under `data/raw/`.
+- [ ] Create a dataset card describing source, purpose, fields, format, and provenance.
+- [ ] Record data-quality counts (such as total rows, missing values, duplicates, and invalid values).
+- [ ] Show real source-row examples through UNF, 1NF, 2NF, and 3NF.
+- [ ] Provide a raw-source-field to normalized-table/column mapping.
 
-**Purpose:** Record the Oracle environment and the steps required to prepare the database for StudioBook.
+**Suggested locations**
+- `data/raw/` — original dataset; preserve an untouched source copy.
+- `data/dataset-card.md` — dataset description and provenance.
+- `data/quality-report.md` — reproducible quality counts and findings.
+- `docs/design/` — ERD, data dictionary, normalization examples, and field mapping.
 
-**Project files**
-- `database/setup/` — database setup instructions.
-- `screenshots/` — database setup evidence.
+## Phase III — Oracle PDB Creation and Environment Setup
 
-**Evidence to keep here:** environment configuration guidance and screenshots from your own setup.
+<badge color="danger">Missing</badge>
 
-## Phase IV — Database Implementation and Data Validation
+**Purpose:** Demonstrate creation and configuration of the required Oracle Pluggable Database (PDB), not merely use of the pre-existing `FREEPDB1`.
 
-**Purpose:** Create the relational schema, constraints, indexes, views, sample data, and validation checks.
+**Still required**
+- [ ] Numbered PDB creation script and documented PDB name.
+- [ ] Separate administrator-user creation and privilege setup.
+- [ ] Dedicated tablespace creation and configuration.
+- [ ] Archive-log mode configuration or documented DBA procedure, as required by the course environment.
+- [ ] Verification scripts for PDB state, users, tablespace, and archive mode.
+- [ ] Genuine screenshots showing setup and verification.
 
-**Project files**
-- `database/ddl/` — tables and database objects.
-- `database/dml/` — sample data scripts.
-- `database/tests/` — integrity and validation scripts.
+**Suggested locations**
+- `database/setup/01_create_pdb.sql`
+- `database/setup/02_create_admin_user.sql`
+- `database/setup/03_create_tablespace.sql`
+- `database/setup/04_archive_mode.sql`
+- `database/setup/05_verify_environment.sql`
+- `screenshots/phase-iii/`
 
-**Evidence to keep here:** execution output, validation results, and screenshots from your own database runs.
+**Note:** Archive-mode changes may require CDB-level DBA privileges and a database restart. Do not run these scripts against a shared or production database without authorization.
+
+## Phase IV — Tables, Data Loading, and Validation
+
+<badge color="warning">Partial</badge>
+
+**Purpose:** Create the relational schema, load source data safely, and demonstrate integrity and validation rules.
+
+**Already present**
+- Table DDL, constraints, indexes, and views.
+- Sample data.
+- One integrity-check script.
+
+**Still required**
+- [ ] Staging-table creation and import scripts.
+- [ ] Data-cleaning/transformation scripts.
+- [ ] Parent-first loading scripts that respect foreign-key dependencies.
+- [ ] Demonstrations of constraints and delete rules (including relevant allowed and rejected operations).
+- [ ] Expected-versus-actual row-count validation.
+- [ ] Genuine PDB and script-execution screenshots.
+
+**Suggested locations**
+- `database/staging/` — staging table DDL and raw imports.
+- `database/cleaning/` — cleaning and transformation scripts.
+- `database/dml/` — ordered production-table loads.
+- `database/tests/` — constraint, delete-rule, and row-count checks.
+- `screenshots/phase-iv/`
 
 ## Phase V — PL/SQL Programming and SQL Analysis
 
-**Purpose:** Implement the database business logic and provide useful operational and analytical queries.
+<badge color="danger">Missing</badge>
 
-**Project files**
-- `plsql/packages/` — core StudioBook package.
-- `plsql/analytics/` — reporting package.
-- `queries/` — booking, revenue, and reporting queries.
-- `plsql/00_run_all.sql` — main PL/SQL execution script.
+**Purpose:** Implement and test database business logic and analytical SQL.
 
-**Evidence to keep here:** package specifications and bodies, query results, and test output.
+**Still required**
+- [ ] Create the `plsql/` directory and organize procedures and functions.
+- [ ] Implement the required package specification and package body.
+- [ ] Demonstrate explicit cursor and bulk-processing techniques.
+- [ ] Add required analytical queries using window functions.
+- [ ] Answer the PL/SQL/design questions in the course brief.
+- [ ] Add repeatable tests and execution evidence.
 
-## Phase VI — Business Rules, Security, Auditing, and Tracing
+**Suggested locations**
+- `plsql/procedures/`
+- `plsql/functions/`
+- `plsql/packages/`
+- `plsql/cursors/`
+- `plsql/analytics/`
+- `plsql/tests/`
+- `plsql/00_run_all.sql`
 
-**Purpose:** Enforce important business rules and make database activity traceable.
+## Phase VI — Triggers, Security, Auditing, and Tracing
 
-**Project files**
-- `plsql/audit/` — audit package and triggers.
-- `trace/` — tracing notes and evidence.
-- `database/tests/` — relevant validation scripts.
-- `screenshots/` — implementation and execution evidence.
+<badge color="danger">Missing</badge>
 
-**Evidence to keep here:** audit demonstrations, rule-validation results, and trace screenshots.
+**Purpose:** Enforce database rules and demonstrate secure, auditable database operations.
 
-## Phase VII — TypeScript Web Application
+**Still required**
+- [ ] Trigger implementations for the required business rules.
+- [ ] Audit table and audit-logging implementation.
+- [ ] Role/user access-control scripts and privilege verification.
+- [ ] Safe SQL-injection demonstration and parameterized-query mitigation.
+- [ ] Tests showing trigger behavior, audit records, and access restrictions.
+- [ ] Tracing instructions and genuine execution screenshots.
 
-**Purpose:** Provide the StudioBook booking interface and administration workflow.
+**Suggested locations**
+- `plsql/triggers/`
+- `plsql/audit/`
+- `database/security/`
+- `database/tests/phase-vi/`
+- `trace/`
+- `screenshots/phase-vi/`
 
-**Project files**
-- `app/src/` — TypeScript application source and tests.
-- `app/static/` — browser interface and styles.
-- `app/package.json` — application scripts and dependencies.
-- `local-demo/` — separate lightweight local demonstration.
+**Brief note:** No separate Phase VI brief was included in the materials reviewed. Confirm exact trigger, security, audit, and tracing requirements against the instructor's official brief before implementation.
 
-**Evidence to keep here:** build/test output and screenshots of the working application.
+## Phase VII — Final Documentation, Presentation, and Application
 
----
+<badge color="warning">Partial</badge>
+
+**Purpose:** Deliver a reproducible project, explain its implementation, and demonstrate the working application.
+
+**Already present**
+- README.
+- Business-process diagrams.
+- ERD.
+- Python web application.
+
+**Still required**
+- [ ] Document the actual PDB name, Oracle environment, and dataset provenance/details.
+- [ ] Provide a complete, numbered end-to-end run order.
+- [ ] Summarize the PL/SQL implementation and security/auditing features once implemented.
+- [ ] Document the data pipeline from raw source through staging, cleaning, and final tables.
+- [ ] Explain challenges and solutions.
+- [ ] Add future-work recommendations.
+- [ ] Add APA-formatted references.
+- [ ] Prepare the final presentation.
+- [ ] Add genuine application, database, and execution screenshots.
+- [ ] Document the project's innovation and what distinguishes the solution.
+
+**Suggested locations**
+- `README.md` — concise overview, prerequisites, and run order.
+- `docs/final-report.md` — full technical report and references.
+- `docs/pipeline.md` — data pipeline.
+- `docs/innovation.md` — innovation statement.
+- `presentation/` — final presentation.
+- `screenshots/phase-vii/` — genuine final evidence.
+
+## Recommended repository layout
+
+Keep existing source files in place. Add only the missing directories and deliverables as they are produced.
+
+```text
+data/
+  raw/
+  dataset-card.md
+  quality-report.md
+database/
+  setup/
+  staging/
+  cleaning/
+  ddl/
+  dml/
+  tests/
+  security/
+plsql/
+  procedures/
+  functions/
+  packages/
+  cursors/
+  analytics/
+  triggers/
+  audit/
+  tests/
+docs/
+  design/
+  business_process/
+  proposal/
+  final-report.md
+  pipeline.md
+  innovation.md
+presentation/
+screenshots/
+  phase-iii/
+  phase-iv/
+  phase-vi/
+  phase-vii/
+trace/
+```
 
 ## Submission and evidence checklist
 
-- [ ] Keep each deliverable in its existing project folder listed above.
+- [ ] Keep original source data unchanged; work on copies for cleaning.
 - [ ] Use descriptive, numbered filenames for SQL scripts and screenshots.
+- [ ] Record expected and actual results for validation scripts.
 - [ ] Add screenshots only when they show genuine execution or application evidence.
 - [ ] Do not commit passwords, private environment files, customer information, or real payment evidence.
-- [ ] Update the main [README](../README.md) when setup instructions or project structure change.
+- [ ] Recheck each status against the official course brief before submission.
 
-**Organization note:** These phases are a guide to the project workflow. They do not claim that a phase is complete merely because its folder or documentation exists.
+**Status rule:** A phase remains Partial or Missing until its required deliverables and genuine evidence are present. This guide is a progress tracker, not a claim that unimplemented work has been completed.
