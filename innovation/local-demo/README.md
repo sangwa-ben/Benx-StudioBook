@@ -12,7 +12,7 @@ A standalone Node.js booking and studio-rental demo. Customers choose a service 
 From the repository root:
 
 ```sh
-cd local-demo
+cd innovation/local-demo
 cp .env.example .env
 # Optional: edit .env to change ADMIN_PASSWORD
 npm start
@@ -24,4 +24,4 @@ Default local demo password: `ChangeThisPassword123!`
 
 The app stores bookings and uploaded proofs locally under `data/`. Those runtime files and `.env` are excluded from version control.
 
-This is a local JSON demo and is not connected to the repository's Oracle schema or PL/SQL packages. The Oracle-connected TypeScript app remains under `app/`.
+This is a local JSON demo and is not connected to the repository's Oracle schema or PL/SQL packages. The Oracle-connected TypeScript app remains in the parent `innovation/` folder.

@@ -185,10 +185,10 @@ Statuses are based on the files present in the baseline commit and the outstandi
 
 **Baseline files**
 - `README.md`
-- `app/src/client.ts`, `db.ts`, `domain.ts`, `domain.test.ts`, and `server.ts`
-- `app/static/index.html` and `styles.css`
-- `app/package.json`, `app/package-lock.json`, and `app/tsconfig.json`
-- `local-demo/` — separate lightweight local demonstration.
+- `innovation/src/client.ts`, `db.ts`, `domain.ts`, `domain.test.ts`, and `server.ts`
+- `innovation/static/index.html` and `styles.css`
+- `innovation/package.json`, `innovation/package-lock.json`, and `innovation/tsconfig.json`
+- `innovation/local-demo/` — separate lightweight local demonstration.
 - Phase I/II diagrams and design documents listed above.
 
 **Still required**
@@ -250,8 +250,8 @@ screenshots/
   phase-vi/
   phase-vii/
 trace/
-app/
-local-demo/
+innovation/
+  local-demo/
 ```
 
 ## Submission and evidence checklist

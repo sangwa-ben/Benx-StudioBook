@@ -42,11 +42,11 @@ See [docs/PHASES.md](docs/PHASES.md) for the file-by-file phase mapping and deta
 
 ```text
 .
-├── app/                 # TypeScript web application
+├── innovation/         # Oracle-connected TypeScript app and local demo
+│   └── local-demo/      # Standalone JSON-based local demonstration
 ├── data/                # Dataset card and raw-data location
 ├── database/            # Oracle setup, schema, sample data, tests, and security
 ├── docs/                # Proposal, business process, design, and phase guide
-├── local-demo/          # Lightweight local demonstration
 ├── plsql/               # Business packages, analytics, and audit triggers
 ├── queries/             # SQL reports and analysis
 ├── screenshots/         # Genuine project and database evidence
@@ -58,7 +58,7 @@ See [docs/PHASES.md](docs/PHASES.md) for the file-by-file phase mapping and deta
 Use Node.js 22+ and an Oracle database with the StudioBook schema and required PL/SQL objects installed. Copy the example environment file, then enter your Oracle connection details and admin password.
 
 ```sh
-cd app
+cd innovation
 npm install
 cp .env.example .env
 npm run build
