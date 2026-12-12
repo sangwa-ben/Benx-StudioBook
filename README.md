@@ -6,7 +6,7 @@
 
 ## Project overview
 
-StudioBook is developed as a seven-phase capstone project. The work is grouped by phase in the [Project Phases Guide](docs/PHASES.md), while the actual source files remain organized by technical responsibility.
+StudioBook is a seven-phase capstone project. The [Project Phases Guide](docs/PHASES.md) tracks the current status and outstanding deliverables. Statuses reflect the latest workspace review and should be updated as work is completed.
 
 ## Business process
 
@@ -22,38 +22,41 @@ StudioBook is developed as a seven-phase capstone project. The work is grouped b
 
 [Editable diagram](docs/proposal/portal_booking.drawio)
 
-## Capstone phases
+## Capstone phase status
 
-| Phase | Focus | Main project locations |
+| Phase | Focus | Status |
 | --- | --- | --- |
-| I | Business process and proposal | `docs/business_process/`, `docs/proposal/` |
-| II | Data sourcing and logical design | `data/`, `docs/design/` |
-| III | Oracle database setup | `database/setup/`, `screenshots/` |
-| IV | Tables, data loading, and validation | `database/ddl/`, `database/dml/`, `database/tests/` |
-| V | PL/SQL features and SQL analysis | `plsql/`, `queries/` |
-| VI | Business rules, security, auditing, and tracing | `plsql/audit/`, `trace/`, `screenshots/` |
-| VII | TypeScript web application | `app/`, `local-demo/` |
+| I | Business process and project proposal | Not assessed |
+| II | Data sourcing and logical design | Partial |
+| III | Oracle PDB creation and setup | Missing |
+| IV | Tables, data loading, and validation | Partial |
+| V | PL/SQL programming and SQL analysis | Missing |
+| VI | Triggers, security, auditing, and tracing | Missing |
+| VII | Final documentation, presentation, and application | Partial |
 
-See [docs/PHASES.md](docs/PHASES.md) for each phase's purpose, deliverables, and evidence checklist.
+**Current picture:** Phase II, IV, and VII have some deliverables in place but still need work. Phase III, V, and VI are missing their required implementation/evidence deliverables. Phase I has not been assessed in this review.
+
+See [docs/PHASES.md](docs/PHASES.md) for the detailed checklist and suggested file locations.
 
 ## Repository structure
 
 ```text
 .
-├── app/                 # TypeScript web application
-├── data/                # Dataset information and raw-data location
-├── database/            # Oracle setup, DDL, DML, and tests
+├── app/                 # Web application
+├── data/                # Dataset and data-sourcing materials
+├── database/            # Oracle setup, schema, loading, tests, and security
 ├── docs/                # Proposal, business process, design, and phase guide
 ├── local-demo/          # Lightweight local demonstration
-├── plsql/               # PL/SQL packages, analytics, and auditing
-├── queries/              # SQL reports and analysis
-├── screenshots/         # Project and database evidence
-└── trace/                # Database tracing documentation
+├── plsql/               # PL/SQL business logic, analytics, triggers, and audit
+├── queries/             # SQL reports and analysis
+├── presentation/        # Final presentation
+├── screenshots/         # Genuine project and database evidence
+└── trace/               # Database tracing documentation
 ```
 
 ## Run locally
 
-Use Node.js 22+ and an Oracle database with the StudioBook schema and PL/SQL packages installed. Copy the example environment file, then enter your Oracle connection details and admin password.
+Use Node.js 22+ and an Oracle database with the StudioBook schema and required PL/SQL objects installed. Copy the example environment file, then enter your Oracle connection details and admin password.
 
 ```sh
 cd app
@@ -65,6 +68,6 @@ npm start
 
 Open [http://localhost:8000](http://localhost:8000). Keep `.env` private.
 
-## Project status
+## Progress and evidence
 
-The phase guide describes where work belongs; it does not mark work complete based only on the presence of files. Add genuine database execution evidence and any remaining dataset or setup deliverables as they are completed.
+The phase status is a workspace assessment, not proof of successful execution. Database setup, data loading, PL/SQL, security, and application claims should be supported by repeatable scripts, test output, and genuine screenshots. Do not mark a deliverable complete just because its folder exists.
