@@ -6,7 +6,7 @@
 
 ## Project overview
 
-StudioBook is a seven-phase capstone project. The [Project Phases Guide](docs/PHASES.md) tracks the current status and outstanding deliverables. Statuses reflect the latest workspace review and should be updated as work is completed.
+StudioBook is organized as a seven-phase capstone project. The [Project Phases Guide](docs/PHASES.md) maps the files from the [Initial clean StudioBook project baseline](https://github.com/sangwa-ben/Benx-StudioBook/commit/dbf761b6e865dcd5924f4768b00d93c3e0308d36) into the correct phases and lists the remaining work.
 
 ## Business process
 
@@ -26,30 +26,29 @@ StudioBook is a seven-phase capstone project. The [Project Phases Guide](docs/PH
 
 | Phase | Focus | Status |
 | --- | --- | --- |
-| I | Business process and project proposal | Not assessed |
+| I | Business process and project proposal | Partial |
 | II | Data sourcing and logical design | Partial |
 | III | Oracle PDB creation and setup | Missing |
 | IV | Tables, data loading, and validation | Partial |
-| V | PL/SQL programming and SQL analysis | Missing |
-| VI | Triggers, security, auditing, and tracing | Missing |
+| V | PL/SQL programming and SQL analysis | Partial |
+| VI | Triggers, security, auditing, and tracing | Partial |
 | VII | Final documentation, presentation, and application | Partial |
 
-**Current picture:** Phase II, IV, and VII have some deliverables in place but still need work. Phase III, V, and VI are missing their required implementation/evidence deliverables. Phase I has not been assessed in this review.
+**Current picture:** The baseline contains business-process diagrams, design documents, schema and sample-data scripts, PL/SQL packages, audit triggers, and a TypeScript application. Several phases remain partial because required source data, PDB setup, loading demonstrations, feature tests, security work, and final submission evidence are still outstanding.
 
-See [docs/PHASES.md](docs/PHASES.md) for the detailed checklist and suggested file locations.
+See [docs/PHASES.md](docs/PHASES.md) for the file-by-file phase mapping and detailed checklist.
 
 ## Repository structure
 
 ```text
 .
-├── app/                 # Web application
-├── data/                # Dataset and data-sourcing materials
-├── database/            # Oracle setup, schema, loading, tests, and security
+├── app/                 # TypeScript web application
+├── data/                # Dataset card and raw-data location
+├── database/            # Oracle setup, schema, sample data, tests, and security
 ├── docs/                # Proposal, business process, design, and phase guide
 ├── local-demo/          # Lightweight local demonstration
-├── plsql/               # PL/SQL business logic, analytics, triggers, and audit
+├── plsql/               # Business packages, analytics, and audit triggers
 ├── queries/             # SQL reports and analysis
-├── presentation/        # Final presentation
 ├── screenshots/         # Genuine project and database evidence
 └── trace/               # Database tracing documentation
 ```
