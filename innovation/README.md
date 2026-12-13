@@ -12,7 +12,7 @@ A standalone Node.js booking and studio-rental demo. Customers choose a service 
 From the repository root:
 
 ```sh
-cd local-demo
+cd innovation
 cp .env.example .env
 # Optional: edit .env to change ADMIN_PASSWORD
 npm start
